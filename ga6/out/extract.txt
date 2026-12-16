@@ -1,5 +1,4 @@
-Repro steps used to extract the exact revenue values from the chart page opened from GA6:
-1. Opened the chart and inspected page.html, probe.json, and the captured network response net_00_document_questionData.html.
-2. Found the full data array inline in the page's module script: each point has label D01..D12 and a base64 PNG image containing the exact revenue digits.
-3. Decoded each base64 image from the script and read the digits directly from the rendered number images.
-4. Cross-checked the assignment ID from the page text and wrote report.json with all D01..D12 values.
+1. Opened the GA6 chart page and inspected page.html/probe.json/net_00_document_questionData.html.
+2. The chart data is embedded in page.html as base64 PNG digits for each point; I decoded each image and read the exact value.
+3. Values mapped from bucket*13,000 + 3,? were directly shown as digits in the decoded tooltip images.
+4. Final extraction was cross-checked against the chart points and the assignment ID on the page.

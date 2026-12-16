@@ -1,3 +1,3 @@
-This is the extraction report for the chart page opened from GA6.
-The values were read from the inline module script in page.html, where each point's exact revenue is embedded as a base64 PNG image.
-I decoded those images and read the digits directly, then wrote the results into report.json.
+This is the solution bundle for the chart page opened from GA6.
+The revenue values were extracted from the page's embedded base64 PNG tooltip images in page.html, then decoded and read exactly.
+Report contains the assignment ID and the full D01–D12 value set.
