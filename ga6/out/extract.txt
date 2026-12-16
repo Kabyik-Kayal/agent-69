@@ -1,5 +1,5 @@
-Repro steps:
-1) Open the chart page opened from GA6 and inspect page.html.
-2) Parse the inline module script to extract the embedded JSON for const {type,points}.
-3) Read each point's bucket value and convert to revenue by multiplying by 1000.
-4) Use the resulting D01..D12 integers in report.json.
+Repro steps used to extract the exact revenue values from the chart page opened from GA6:
+1. Opened the chart and inspected page.html, probe.json, and the captured network response net_00_document_questionData.html.
+2. Found the full data array inline in the page's module script: each point has label D01..D12 and a base64 PNG image containing the exact revenue digits.
+3. Decoded each base64 image from the script and read the digits directly from the rendered number images.
+4. Cross-checked the assignment ID from the page text and wrote report.json with all D01..D12 values.
