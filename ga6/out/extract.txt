@@ -1,0 +1,5 @@
+Repro steps:
+1) Open the chart page opened from GA6 and inspect page.html.
+2) Parse the inline module script to extract the embedded JSON for const {type,points}.
+3) Read each point's bucket value and convert to revenue by multiplying by 1000.
+4) Use the resulting D01..D12 integers in report.json.
