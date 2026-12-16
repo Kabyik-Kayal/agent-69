@@ -1,0 +1,6 @@
+Repro steps:
+1. Open the chart page from GA6.
+2. Read the embedded chart data from page.html: the <script type="module"> contains a JSON object with points.
+3. Each point includes an image data URI. Decode each base64 PNG.
+4. Read the large digits in each PNG to obtain exact revenue values for D01-D12.
+5. Cross-check by clicking points on the chart page; the tooltip shows the same exact digit image for the selected date.
